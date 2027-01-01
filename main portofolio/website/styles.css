@@ -849,3 +849,31 @@ body.perf-mode .project-card::before {
     .toast { transition: none; }
     *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+@media (min-width: 801px){
+  /* intro */
+  .about .about-container{ flex-direction: row-reverse; gap: 5rem; }
+  .about img{ width: 24vw; aspect-ratio: 4/5; border-radius: 1.5rem; }
+  .info-box{ align-items: flex-start; text-align: left; }
+  .info-box h1{ font-size: 4.5rem; line-height: 1.05; }
+
+  /* large project rows that alternate */
+  .projects-grid{ grid-template-columns: 1fr; gap: 3rem; }
+  .project-card{
+    display: grid; grid-template-columns: 1.3fr 1fr;
+    column-gap: 2rem; align-content: center;
+    text-align: left; justify-items: start;
+  }
+  .project-card > *{ grid-column: 2; }
+  .project-card > img{ grid-column: 1; grid-row: 1 / span 4; }
+  .project-card:nth-child(even){ grid-template-columns: 1fr 1.3fr; }
+  .project-card:nth-child(even) > *{ grid-column: 1; }
+  .project-card:nth-child(even) > img{ grid-column: 2; }
+}
+
+/* experience timeline */
+.experience .grid{ display: flex; flex-direction: column; max-width: 700px; }
+.experience .grid-card{
+  background-color: transparent; border: none; border-radius: 0;
+  border-left: 3px solid #a81a51;
+}
